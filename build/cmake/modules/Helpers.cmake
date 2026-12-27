@@ -15,9 +15,13 @@ function(apply_keeperfx_determinism_flags TARGET)
         return()
     endif()
     target_compile_options(${TARGET} PRIVATE -ffp-contract=off)
-    if(CMAKE_SIZEOF_VOID_P EQUAL 4 AND NOT EMSCRIPTEN)
+    if(CMAKE_SIZEOF_VOID_P EQUAL 4 AND NOT EMSCRIPTEN AND NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64)$")
         target_compile_options(${TARGET} PRIVATE -msse2 -mfpmath=sse)
     endif()
+    if (CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64)$")
+        target_compile_options(${TARGET} PRIVATE -fsigned-char -ftrivial-auto-var-init=zero )
+    endif()
+
 endfunction()
 
 # Warning + optimisation flags, per platform (mirrors the hand Makefiles).
@@ -148,3 +152,5 @@ function(apply_windows_system_libs TARGET)
         endif()
     endif()
 endfunction()
+endfunction()
+shocking@shiny:~/keeperfx$ 
