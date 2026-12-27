@@ -205,7 +205,7 @@ else()
     pkg_check_modules(MINIZIP    REQUIRED IMPORTED_TARGET minizip)
     pkg_check_modules(ZLIB       REQUIRED IMPORTED_TARGET zlib)
 
-    if(APPLE)
+    if(APPLE OR CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64)$")
         # The kfx-deps prebuilt static libs are Linux x86_64 only, so build the
         # same libraries from source (versions match what kfx-deps builds from).
         include(FetchContent)
@@ -284,7 +284,9 @@ else()
             "${KFX_MINIUPNPC_LIB}" "${KFX_NATPMP_LIB}")
         set(KFX_PORTFORWARD_LIBS kfx_portforward)
         # iconv is part of glibc on Linux but a separate library on macOS.
-        set(KFX_SYSTEM_LIBS iconv)
+        if(APPLE)
+             set(KFX_SYSTEM_LIBS iconv)
+        endif()
     else()
         # Not reliably packaged; use the prebuilt lin64 static libs (as linux.mk does).
         kfx_fetch(astronomy "${KFX_DEPS_BASE}/20250418/astronomy-lin64.tar.gz")
@@ -355,5 +357,7 @@ function(kfx_link_dependencies TARGET)
             centitoml
             ${KFX_PORTFORWARD_LIBS} ${KFX_SYSTEM_LIBS} dl)
     endif()
+        target_link_libraries(${TARGET} PRIVATE OpenGL::GL glad)
+endfunction()
     target_link_libraries(${TARGET} PRIVATE OpenGL::GL glad)
 endfunction()
