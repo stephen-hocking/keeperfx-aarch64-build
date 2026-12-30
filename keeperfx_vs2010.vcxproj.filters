@@ -265,6 +265,7 @@
     <ClCompile Include="src\config_translation.c" />
     <ClCompile Include="src\gui_vscroll.c" />
     <ClCompile Include="src\kfx\audio\AudioCallback.cpp" />
+    <ClCompile Include="src\kfx\audio\BusLimiter.cpp" />
     <ClCompile Include="src\kfx\audio\AudioDecoder.cpp" />
     <ClCompile Include="src\kfx\audio\VorbisDecoder.c" />
     <ClCompile Include="src\kfx\audio\AudioFormats.cpp" />
@@ -303,6 +304,7 @@
     <ClCompile Include="src\kfx\save\SaveContinue.cpp" />
     <ClCompile Include="src\kfx\save\SaveGameFile.cpp" />
     <ClCompile Include="src\kfx\save\SaveManager.cpp" />
+    <ClCompile Include="src\kfx\save\SaveSpriteNames.cpp" />
     <ClCompile Include="src\kfx\save\SaveReplayHeader.cpp" />
     <ClCompile Include="src\kfx\save\SaveUnionSelectors.cpp" />
     <ClCompile Include="src\kfx\save\SaveRecordFiles.cpp" />
@@ -333,8 +335,10 @@
     <ClCompile Include="src\kfx\display\DisplaySettings.cpp" />
     <ClCompile Include="src\kfx\tilesets\TileSetLoader.cpp" />
     <ClCompile Include="src\kfx\tilesets\TileSetScan.c" />
+    <ClCompile Include="src\kfx\sprites\CreatureSpriteLoader.cpp" />
     <ClCompile Include="src\kfx\sprites\CreatureSpriteStore.cpp" />
     <ClCompile Include="src\kfx\sprites\JtyFrameSource.cpp" />
+    <ClCompile Include="src\kfx\sprites\ModZipFrameSource.cpp" />
     <ClCompile Include="src\kfx\renderer\RendererSoftware.cpp" />
     <ClCompile Include="src\kfx\renderer\RendererThread.cpp" />
     <ClCompile Include="src\kfx\renderer\TileAtlasPacker.cpp" />
@@ -627,13 +631,13 @@
     <ClInclude Include="src\engine_buckets.h" />
     <ClInclude Include="src\gui_vscroll.h" />
     <ClInclude Include="src\kfx\audio\AudioCallback.h" />
+    <ClInclude Include="src\kfx\audio\BusLimiter.h" />
     <ClInclude Include="src\kfx\audio\AudioDecoder.h" />
     <ClInclude Include="src\kfx\audio\AudioFormats.h" />
     <ClInclude Include="src\kfx\audio\AudioStream.h" />
     <ClInclude Include="src\kfx\audio\AudioLog.h" />
     <ClInclude Include="src\kfx\audio\Commands.h" />
     <ClInclude Include="src\kfx\audio\SoundInternal.h" />
-    <ClInclude Include="src\kfx\audio\SoftLimiter.h" />
     <ClInclude Include="src\kfx\audio\SpscRing.h" />
     <ClInclude Include="src\kfx\audio\StreamConfig.h" />
     <ClInclude Include="src\kfx\audio\StreamConverter.h" />
@@ -683,6 +687,7 @@
     <ClInclude Include="src\kfx\save\core\save_config_overlay.h" />
     <ClInclude Include="src\kfx\save\SaveManager.h" />
     <ClInclude Include="src\kfx\save\SaveManager_Internal.h" />
+    <ClInclude Include="src\kfx\save\SaveSpriteNames.h" />
     <ClInclude Include="src\kfx\save\SaveTypes.h" />
     <ClInclude Include="src\kfx\save\SaveUnionArms.h" />
     <ClInclude Include="src\kfx\save\core\save_inspect.h" />
@@ -706,10 +711,12 @@
     <ClInclude Include="src\kfx\tilesets\TileSetScan.h" />
     <ClInclude Include="src\kfx\tilesets\TileSetsLog.h" />
     <ClInclude Include="src\kfx\sprites\CreatureFrameKey.h" />
+    <ClInclude Include="src\kfx\sprites\CreatureSpriteLoader.h" />
     <ClInclude Include="src\kfx\sprites\CreatureSpriteStore.h" />
     <ClInclude Include="src\kfx\sprites\CreatureSprites.h" />
     <ClInclude Include="src\kfx\sprites\ICreatureFrameSource.h" />
     <ClInclude Include="src\kfx\sprites\JtyFrameSource.h" />
+    <ClInclude Include="src\kfx\sprites\ModZipFrameSource.h" />
     <ClInclude Include="src\kfx\sprites\SpritesLog.h" />
     <ClInclude Include="src\kfx\renderer\RendererSoftware.h" />
     <ClInclude Include="src\kfx\renderer\RendererThread.h" />
